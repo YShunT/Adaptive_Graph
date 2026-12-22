@@ -1,0 +1,84 @@
+[project]
+name = "adaptive-graph"
+version = "0.1.0"
+description = "Traffic forecasting on a changing road network by online updates of a dynamic graph, without retraining"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "matplotlib>=3.8,<4",
+    "numpy>=1.26,<2",
+    "torch==2.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=8.3",
+    "ruff>=0.17.8",
+    "tox>=4.70.0",
+    "tox-uv>=1.40.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adaptive_graph", "src/baselines"]
+
+[tool.ruff]
+line-length = 99  # the longest line PEP 8 allows when a team agrees on it
+src = ["src"]
+# analysis scripts, notes, and data products are not package code
+extend-exclude = ["datasets", "experiments", "source"]
+
+[tool.ruff.lint]
+# E, W: pycodestyle (PEP 8); N: naming (PEP 8); F: pyflakes; I: import order;
+# UP: modern syntax; B: common bugs; D: docstrings (PEP 257)
+select = ["E", "W", "F", "N", "I", "UP", "B", "D"]
+# __init__ arguments are documented in the class docstring (Google style)
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["adaptive_graph", "baselines"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+
+[tool.tox]
+env_list = ["lint", "type", "test"]
+
+[tool.tox.env.lint]
+description = "lint and format checks with ruff"
+runner = "uv-venv-lock-runner"
+dependency_groups = ["dev"]
+skip_install = true
+commands = [
+    ["ruff", "check", "."],
+    ["ruff", "format", "--check", "."],
+]
+
+[tool.tox.env.type]
+description = "type checks of src with mypy"
+runner = "uv-venv-lock-runner"
+dependency_groups = ["dev"]
+commands = [["mypy"]]
+
+[tool.tox.env.test]
+description = "pytest"
+runner = "uv-venv-lock-runner"
+dependency_groups = ["dev"]
+commands = [["pytest", { replace = "posargs", extend = true }]]

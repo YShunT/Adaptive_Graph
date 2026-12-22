@@ -1,0 +1,28 @@
+Adaptive-Graph: licensing and attribution
+
+1. Code in this repository: MIT License (see LICENSE).
+
+2. EvoXXLTraffic (https://github.com/cruiseresearchgroup/TSAS26-EvoXXLTraffic, release tsas26-r1.3)
+   Copyright (c) 2026 Du Yin and the EvoXXLTraffic authors. MIT License (see licenses/EvoXXLTraffic-MIT.txt).
+   The following parts of this repository are reimplemented following its public code
+   (benchmark_v2/ and eac/src/model/).
+   - src/adaptive_graph/data.py      window extraction, period split and input standardization
+                                     (benchmark_v2/data.py)
+   - src/adaptive_graph/metrics.py   MAE, RMSE and MAPE masked by observations (benchmark_v2/metrics.py)
+   - src/adaptive_graph/model.py     the predictor (TrafficStream_Model) and the graph convolution
+                                     (BatchGCNConv)
+   - src/baselines/                  the yearly evaluation loop (benchmark_v2/runner.py), sensor selection
+                                     and EWC (benchmark_v2/special.py), the calibrator
+                                     (benchmark_v2/calibration.py) and the EAC model (EAC_Model)
+   The training settings match benchmark_release/manifests.
+
+3. Baselines: the following methods were published by their respective authors.
+   - TrafficStream: X. Chen, J. Wang, K. Xie. IJCAI 2021. https://github.com/AprLie/TrafficStream
+   - EAC: W. Chen and Y. Liang. ICLR 2025. https://github.com/Onedean/EAC
+   - ST-TTC: W. Chen and Y. Liang. NeurIPS 2025. https://github.com/Onedean/ST-TTC (Apache License 2.0)
+   No code is copied from these repositories. The implementations follow those of EvoXXLTraffic above.
+
+4. Data (not included in this repository): the EvoXXLTraffic data (CC BY-NC 4.0,
+   https://huggingface.co/datasets/yind7/EvoXXLTraffic). The original traffic records come from the
+   California Department of Transportation's Performance Measurement System (PeMS,
+   https://pems.dot.ca.gov/), whose terms of use continue to apply.

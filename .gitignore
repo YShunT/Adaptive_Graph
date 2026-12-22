@@ -1,0 +1,39 @@
+# 環境
+.venv/
+.tox/
+
+# キャッシュ
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# パッケージを作ったときの生成物
+build/
+dist/
+*.egg-info/
+
+# データ
+/datasets/*/*
+!/datasets/*/README.md
+!/datasets/*/DATA_NOTES.md
+!/datasets/*/SHA256SUMS
+!/datasets/*/licenses/
+# 第1版の実験の名残（今のコードは使わない）。ローカルにだけ置く
+/datasets/pems03_2008_2017/
+
+/experiments/
+/source/
+/tmp/
+*.log
+*.out
+*.pt
+
+# エディタ・OS・個人設定
+CLAUDE.md
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
